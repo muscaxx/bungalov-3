@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Palmiye Suit Bungalov
 
-## Getting Started
+Samsun'da her ünitesinde özel havuz ve jakuzi bulunan tropikal temalı butik
+bungalov tesisi için Next.js 16 (App Router) ile geliştirilmiş tanıtım ve
+rezervasyon sitesi. Rezervasyonlar online ödeme almadan, WhatsApp üzerinden
+yönlendirme ile alınır.
 
-First, run the development server:
+## Teknolojiler
+
+- Next.js 16 (App Router, Server Components)
+- TypeScript (strict)
+- Tailwind CSS v4
+- lucide-react (ikonlar)
+- `next/font/google`: Poppins (başlıklar) + Outfit (gövde), `latin-ext` destekli
+
+## Geliştirme
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Uygulama **http://localhost:3002** adresinde çalışır (`dev` script'i `-p 3002`
+ile yapılandırılmıştır).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint   # ESLint kontrolü
+npm run build  # Production build (tüm rotalar prerender edilir)
+npm run start  # Production build'i çalıştırır
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Sayfalar
 
-## Learn More
+| Rota | Açıklama |
+| --- | --- |
+| `/` | Ana sayfa: hero, marquee, tanıtım, öne çıkan üniteler, özellikler, istatistik sayaç, yorumlar, rezervasyon CTA |
+| `/odalar` | Tüm bungalov üniteleri, kategoriye göre filtre (Tümü / King Suit / Premium / Standart) |
+| `/odalar/[slug]` | Ünite detayı: galeri (lightbox), özellik rozetleri, teknik özellik tablosu, sticky WhatsApp rezervasyon kartı, diğer üniteler |
+| `/hakkimizda` | Tesis hikayesi, konum vurgusu, değerler |
+| `/rezervasyon` | Tarih / kişi / ünite seçimli rezervasyon formu, canlı toplam hesaplama, WhatsApp'a yönlendirme |
+| `/blog` | Gezi rehberi yazı listesi |
+| `/blog/[slug]` | Gezi rehberi yazı detayı |
+| `/sss` | Sıkça sorulan sorular (akordeon) |
+| `/iletisim` | Adres, telefon, e-posta, çalışma saatleri, doğrulamalı iletişim formu |
+| `not-found.tsx` | Özel 404 sayfası |
+| `loading.tsx` | Genel yüklenme durumu |
 
-To learn more about Next.js, take a look at the following resources:
+Tüm sayfalarda sağ altta sabit yuvarlak WhatsApp butonu bulunur.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Veri Kaynakları
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`src/data/` klasöründe tip güvenli sabit veriler bulunur: `rooms.ts`,
+`features.ts`, `testimonials.ts`, `faq.ts`, `blog.ts`. Gerçek bir backend
+veya CMS bağlantısı yoktur; tüm içerik statik veridir.
 
-## Deploy on Vercel
+## İletişim Bilgileri (yer tutucu)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- WhatsApp: +90 505 804 88 55
+- E-posta: info@palmiyesuit.com
+- Adres: Dereköy Mah. 26. Sk. No:15, 19 Mayıs / Samsun
